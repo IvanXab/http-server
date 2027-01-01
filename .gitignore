@@ -1,0 +1,9 @@
+.DS_Store
+
+.vscode
+.idea
+.openidea
+
+
+dist/
+node_modules/
