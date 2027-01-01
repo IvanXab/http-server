@@ -4,6 +4,5 @@
 .idea
 .openidea
 
-
 dist/
 node_modules/
