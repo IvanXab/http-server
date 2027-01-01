@@ -2,7 +2,7 @@ import { server } from './http.ts'
 
 export function runServer(hostname: string, port: number) {
   if (!(hostname || port)) {
-    return
+    return new Error('Missing hostname or port')
   }
 
   server.listen(port, hostname, () => {

@@ -1,10 +1,12 @@
-import net from 'node:net'
+import { createServer, Socket } from 'node:net'
 import { readFileSync } from 'fs'
 import { isExistsMethod, getFilePath, isHTMLFile } from './utils.ts'
 import { HTTP_ERRORS } from './error.ts'
 
-export const server = net.createServer((socket: net.Socket) => {
-  socket.setTimeout(30000)
+const SOCKET_TIMEOUT_TTL = 36000
+
+export const server = createServer((socket: Socket) => {
+  socket.setTimeout(SOCKET_TIMEOUT_TTL)
 
   socket.on('data', (chunk) => {
     const convertedValue = chunk.toString('ascii').trim()
